@@ -16,11 +16,12 @@ From this directory, install the pinned TensorGem revision with Bundler.
 ```sh
 bundle install
 bundle exec ruby test_examples.rb
+bundle exec ruby lesson-2.rb
 ```
 
 For MNIST, put the standard gzip IDX image and label files in one directory.
 Keep their standard names, starting with `train-` and `t10k-`. The trainer
-reserves 10,000 examples for validation and reports test accuracy after training.
+reserves up to 10,000 examples for validation and reports test accuracy after training.
 
 ```sh
 bundle exec ruby train.rb /path/to/mnist dense 3
@@ -31,6 +32,10 @@ bundle exec ruby train.rb /path/to/mnist conv 3
 The examples use the native CPU backend by default. On a supported Apple Silicon
 Mac, run `TENSOR_REQUIRE_ANE=1 bundle exec ruby test_examples.rb` to also compare
 an ANE forward pass against the CPU. The gem uses float16 internally on the ANE.
+
+The six `lesson-*.rb` files are the exact chapter listings. From the repository
+root, run `python3 editions/test_listings.py` after installing both editions’
+dependencies to exercise each listing and each training mode on a small IDX fixture.
 
 To build the Ruby PDF and EPUB from the repository root, run
 `npm ci` and `BOOK_EDITION=ruby npm run build`. The filenames end in `-ruby`.

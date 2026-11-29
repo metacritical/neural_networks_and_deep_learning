@@ -9,16 +9,17 @@ let svg=a.innerHTML(doc.convert(display?tex.replaceAll("eqnarray","aligned").rep
 const name='formulas/'+crypto.createHash('sha256').update(key).digest('hex').slice(0,16)+'.svg';
 let w=svg.match(/width="([.\d]+)ex"/),h=svg.match(/height="([.\d]+)ex"/);fs.writeFileSync('source/'+name,svg);let img=$('<img>').attr({src:name,alt:tex,class:display?'equation':'symbol',style:'width:'+(w?w[1]:12)+'ex;height:auto;max-width:100%;vertical-align:'+(svg.match(/vertical-align: ([-.\d]+ex)/)?.[1]||'middle')}).toString();cache.set(key,img);return img}
 $('body *').contents().filter((i,n)=>n.type==='text').each((i,n)=>{if($(n).parents('pre,code,style,script').length)return;let t=n.data,rx=/\\begin\{eqnarray\}[\s\S]*?\\end\{eqnarray\}|\$([^$]+?)\$/g,m,last=0,out='';function esc(s){return s.replaceAll('&','&amp;').replaceAll('<','&lt;')}while(m=rx.exec(t)){out+=esc(t.slice(last,m.index))+render(m[1]||m[0],!m[1]);last=rx.lastIndex;count++}if(last)$(n).replaceWith(out+esc(t.slice(last)))});
-const rubyEdition=process.env.BOOK_EDITION==='ruby';
-if (rubyEdition) {
-  $('.cover img').attr('src','../media/cover-ruby.png');
-  require('./editions/ruby/chapters.cjs').addRubyChapters($);
+const edition=process.env.BOOK_EDITION || 'original';
+const editionName={ruby:'Ruby',javascript:'JavaScript'}[edition];
+if (editionName) {
+  $('.cover img').attr('src','../media/cover-'+edition+'.png');
+  require('./editions/chapters.cjs').addChapters($,edition,editionName);
 }
 let toc=[],idx=[],refs=new Map();
 $('section').each((i,n)=>{const sec=$(n),id=sec.attr('id'),h=sec.find('h1').first();if(/^chap\d$/.test(id))h.prepend('Chapter '+id.slice(4)+' · ');toc.push([id,h.text()]);sec.find('h3').each((j,e)=>{const el=$(e),anchor=id+'-section-'+j;el.attr('id',anchor);if(/^chap/.test(id))idx.push([anchor,el.text()])});sec.find('a[href^="http"]').each((j,e)=>{let label=$(e).text().trim(),url=$(e).attr('href');if(label.length>16 && /arxiv|papers\.nips|proceedings|doi\.org|jmlr|ieee|acm\.org|\.pdf/i.test(url))refs.set(url,label)})});
 function list(entries){return entries.map(([id,t])=>$('<a>').attr('href','#'+id).text(t).toString()).join('')}
 $('.license').before('<article class="title"><p>MICHAEL NIELSEN</p><h1>Neural Networks<br>and Deep Learning</h1>'+(
-  rubyEdition ? '<p>Ruby Edition</p><p>Original by Michael Nielsen<br>Translation by Pankaj Doharey</p>' : '<p>October 2018</p>'
+  editionName ? '<p>'+editionName+' Edition</p><p>Original by Michael Nielsen<br>Translation by Pankaj Doharey</p>' : '<p>October 2018</p>'
 )+'</article>');
 $('.license').after('<article class="directory"><h1>Contents</h1>'+list([...toc,['references','Bibliography'],['index-topics','Topic index']])+'</article>');
 $('body').append('<section id="references"><h1>Bibliography</h1><p>Selected works linked in the text.</p></section>');for(const [url,t] of refs)$('#references').append($('<p>').append($('<a>').attr('href',url).text(t)));
@@ -35,7 +36,7 @@ $('figure img[src^="movies/"]').each((_, element)=>{
   const online='https://raw.githubusercontent.com/metacritical/neural_networks_and_deep_learning/main/source/'+gif;
   caption.append($('<span class="animation-links">').append(' · ', $('<a>').attr('href',online).text('Play in browser'), ' · ', $('<a rel="attachment">').attr('href',gif).text('Open embedded GIF')));
 });
-const prefix=rubyEdition?'ruby-':'';
+const prefix=editionName?edition+'-':'';
 fs.writeFileSync('source/'+prefix+'print.html',$.html());
 $('.cover').remove();
 $('figure img[src^="movies/"]').each((_, element)=>{
@@ -49,7 +50,7 @@ $('pre').each((i, element)=>{
   const block=$(element);
   if (!block.find('span[class]').length) return;
   const code=block.text();
-  const language=block.hasClass('ruby')?'ruby':'python';
+  const language=['ruby','javascript'].find(name=>block.hasClass(name)) || 'python';
   block.removeClass('sourceCode').addClass(language).empty().append($('<code>').text(code));
 });
 fs.writeFileSync('source/'+prefix+'reader.html',$.html());

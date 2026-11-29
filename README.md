@@ -17,6 +17,15 @@ This edition adds runnable TensorGem examples to all six chapters and includes t
 - [Ruby offline preview](output/neural-networks-and-deep-learning-ruby-debug.zip)
 - [Source and setup instructions](editions/ruby/README.md)
 
+## JavaScript edition
+
+The JavaScript examples use TensorFlow.js for tensor arithmetic and implement backpropagation, optimization, and convolution explicitly. The cover names Michael Nielsen. The interior title page credits Pankaj Doharey for the translation.
+
+- [JavaScript PDF](output/neural-networks-and-deep-learning-javascript.pdf)
+- [JavaScript EPUB](output/neural-networks-and-deep-learning-javascript.epub)
+- [JavaScript offline preview](output/neural-networks-and-deep-learning-javascript-debug.zip)
+- [Source and setup instructions](editions/javascript/README.md)
+
 ## Build from source
 
 Install Node.js 22 or newer, Python 3.8 or newer, Pandoc, FFmpeg, and WeasyPrint. Ensure `pandoc` and `weasyprint` are on your PATH. Install Georgia or a compatible serif font for similar PDF pagination.

@@ -5,6 +5,7 @@ mkdir -p output
 case "${BOOK_EDITION:-original}" in
   original) prefix='' ; suffix='' ; cover='cover.png' ; title='Neural Networks and Deep Learning' ;;
   ruby) prefix='ruby-' ; suffix='-ruby' ; cover='cover-ruby.png' ; title='Neural Networks and Deep Learning — Ruby Edition' ;;
+  javascript) prefix='javascript-' ; suffix='-javascript' ; cover='cover-javascript.png' ; title='Neural Networks and Deep Learning — JavaScript Edition' ;;
   *) echo "Unknown BOOK_EDITION: $BOOK_EDITION" >&2; exit 1 ;;
 esac
 for clip in source/movies/*.mp4; do

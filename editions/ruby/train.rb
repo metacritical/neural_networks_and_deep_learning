@@ -7,8 +7,9 @@ model ||= "dense"
 epochs = Integer(epochs || 3)
 count = Integer(count) if count
 training = Nielsen::MNIST.load(directory, "train", count: count ? count + 10_000 : nil)
-abort "Need over 10,000 training examples to reserve the validation split" if training.length <= 10_000
-validation = training.pop(10_000)
+validation = training.pop([10_000, training.length / 6].min)
+training = training.take(count) if count
+abort "Training split is empty" if training.empty?
 test = Nielsen::MNIST.load(directory, "t10k")
 case model
 when "dense", "regularized"

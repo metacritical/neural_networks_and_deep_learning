@@ -1,0 +1,26 @@
+[
+  [
+    "Digit recognition with TensorGem",
+    "A batch is a matrix with one digit per column. Each pixel contributes one input row. The first run uses the quadratic cost and the original unscaled weight initialization."
+  ],
+  [
+    "Inspecting the backpropagation gradients",
+    "The two gradient arrays are ordered from the input end of the network to the output end. This example uses one observation, so the gradients are for that observation alone."
+  ],
+  [
+    "Cross entropy and weight decay",
+    "This example uses scaled initial weights, sigmoid cross entropy, and L2 weight decay. Use the validation set to compare hyperparameters before measuring test accuracy."
+  ],
+  [
+    "Building a tower from four step functions",
+    "Two steps in each coordinate delimit an interval. The output threshold fires only when the input falls inside both intervals."
+  ],
+  [
+    "Measuring gradients as depth grows",
+    "Compare the Euclidean norm of the weight gradient at each layer. A single seed illustrates the diagnostic. Change the seed and input to see how much the pattern varies."
+  ],
+  [
+    "Training a convolutional classifier",
+    "TensorGem multiplies the filter matrix by a matrix of image patches. The example applies ReLU and max pooling, then trains a softmax classifier. The backward pass routes each pooled gradient through its winning position. This compact Ruby example uses its own architecture."
+  ]
+]

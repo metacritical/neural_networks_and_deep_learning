@@ -1,0 +1,7 @@
+{
+  "name": "neural-networks-and-deep-learning-javascript",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "dependencies": { "@tensorflow/tfjs": "4.22.0" }
+}
