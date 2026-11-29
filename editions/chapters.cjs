@@ -1,8 +1,8 @@
 const fs = require('node:fs');
 const { execFileSync } = require('node:child_process');
-const lessons = require('./lessons.json');
+const { portChapters } = require('./port.cjs');
 
-function addListing($, parent, edition, file) {
+function formatListing($, edition, file) {
   const path = 'editions/' + edition + '/' + file;
   const source = fs.readFileSync(path, 'utf8').trimEnd();
   const fence = '`'.repeat(3);
@@ -15,7 +15,7 @@ function addListing($, parent, edition, file) {
     throw new Error('Code highlighting changed the listing: ' + path);
   }
   fragment.attr('data-listing', path);
-  parent.append(fragment);
+  return fragment;
 }
 
 exports.addChapters = function addChapters($, edition, editionName) {
@@ -26,7 +26,7 @@ exports.addChapters = function addChapters($, edition, editionName) {
   const intro = $('<aside class="edition-note">')
     .append($('<h2>').text('About the ' + editionName + ' edition'))
     .append($('<p>').text('Each chapter includes a runnable ' + editionName +
-      ' example using ' + library + '. Nielsen’s original Python excerpts remain for reference.'))
+      ' example using ' + library + '. The runnable code appears alongside the chapter that explains it.'))
     .append($('<p>').append($('<a>').attr('href', url).text('Download the examples and setup instructions')));
   if (ruby) {
     intro.append($('<p>').text('Examples run on the CPU by default. TensorGem also offers an opt-in Apple Neural Engine backend for float32 matrix products on supported Apple Silicon Macs.'));
@@ -35,14 +35,9 @@ exports.addChapters = function addChapters($, edition, editionName) {
   }
   $('#index h1').after(intro);
 
-  lessons.forEach(([title, description], index) => {
-    const chapter = $('<div class="language-lesson">');
-    chapter.append(
-      $('<h3>').text(title.replaceAll('TensorGem', library)),
-      $('<p>').text(description.replaceAll('TensorGem', library).replaceAll('compact Ruby', 'compact ' + editionName))
-    );
-    addListing($, chapter, edition, 'lesson-' + (index + 1) + extension);
-    $('#chap' + (index + 1)).append(chapter);
+  portChapters($, {
+    edition, label: editionName, library, extension, url,
+    listing: name => formatListing($, edition, name + extension).toString()
   });
 
   const listings = $('<section id="language-listings">')
@@ -50,8 +45,8 @@ exports.addChapters = function addChapters($, edition, editionName) {
     .append($('<p>').text('Save each listing under its heading. Run the examples alongside these files after installing the dependency listed in the source repository.'));
   for (const module of ['network', 'convolution', 'mnist', 'train']) {
     const file = module + extension;
-    listings.append($('<h3>').text(file));
-    addListing($, listings, edition, file);
+    listings.append($('<h3>').append($('<a>').attr('id', 'listing-' + module)).append(file));
+    listings.append(formatListing($, edition, file));
   }
   $('#faq').after(listings);
 };

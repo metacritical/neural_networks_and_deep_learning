@@ -4,27 +4,23 @@ By Michael Nielsen / Oct 2018.
 
 This offline edition of Michael Nielsen’s textbook follows six chapters from handwritten digit recognition through backpropagation, regularization, universal approximation, the vanishing gradient problem, and convolutional networks. It includes a new cover, typeset equations, a bibliography of selected works linked from the text, and a topic index.
 
-- [PDF](output/neural-networks-and-deep-learning.pdf) with page numbers, clickable contents, and animation previews with embedded GIF attachments and browser playback links
-- [EPUB](output/neural-networks-and-deep-learning.epub) with reflowable text and three animated GIFs
-- [Debug bundle](output/neural-networks-and-deep-learning-debug.zip) for previewing the typeset HTML offline. Extract it and open `source/print.html`.
+## Editions
 
-## Ruby edition
+| Edition | PDF | EPUB | Offline preview | Code |
+| --- | --- | --- | --- | --- |
+| Python 3 and PyTorch · updated by Andriy Burkov | [PDF](output/neural-networks-and-deep-learning-python3.pdf) | [EPUB](output/neural-networks-and-deep-learning-python3.epub) | [ZIP](output/neural-networks-and-deep-learning-python3-debug.zip) | [Python 3 examples](editions/python/) |
+| Original Python 2 archive | [PDF](output/neural-networks-and-deep-learning.pdf) | [EPUB](output/neural-networks-and-deep-learning.epub) | [ZIP](output/neural-networks-and-deep-learning-debug.zip) | [Python 2 listings](editions/python/legacy/) |
+| Ruby | [PDF](output/neural-networks-and-deep-learning-ruby.pdf) | [EPUB](output/neural-networks-and-deep-learning-ruby.epub) | [ZIP](output/neural-networks-and-deep-learning-ruby-debug.zip) | [Ruby examples](editions/ruby/) |
+| JavaScript | [PDF](output/neural-networks-and-deep-learning-javascript.pdf) | [EPUB](output/neural-networks-and-deep-learning-javascript.epub) | [ZIP](output/neural-networks-and-deep-learning-javascript-debug.zip) | [JavaScript examples](editions/javascript/) |
 
-This edition adds runnable TensorGem examples to all six chapters and includes the Ruby source listings. It credits Michael Nielsen on the cover and Pankaj Doharey for the translation on the interior title page.
+The Ruby and JavaScript editions use TensorGem and TensorFlow.js, respectively.
+Their examples appear in the chapters that explain them. Both covers credit
+Michael Nielsen, and the interior title pages credit Pankaj Doharey for the
+translation. Applicable mathematical errata from Andriy Burkov’s [November 2026 update](https://nielsendeeplearningbook.org/book-updated/) are included. The Python 3 edition also includes Burkov’s updated examples and experimental results.
 
-- [Ruby PDF](output/neural-networks-and-deep-learning-ruby.pdf)
-- [Ruby EPUB](output/neural-networks-and-deep-learning-ruby.epub)
-- [Ruby offline preview](output/neural-networks-and-deep-learning-ruby-debug.zip)
-- [Source and setup instructions](editions/ruby/README.md)
-
-## JavaScript edition
-
-The JavaScript examples use TensorFlow.js for tensor arithmetic and implement backpropagation, optimization, and convolution explicitly. The cover names Michael Nielsen. The interior title page credits Pankaj Doharey for the translation.
-
-- [JavaScript PDF](output/neural-networks-and-deep-learning-javascript.pdf)
-- [JavaScript EPUB](output/neural-networks-and-deep-learning-javascript.epub)
-- [JavaScript offline preview](output/neural-networks-and-deep-learning-javascript-debug.zip)
-- [Source and setup instructions](editions/javascript/README.md)
+The PDFs include animation previews with embedded GIFs and browser playback
+links. The EPUBs include animated GIFs. To use an offline preview, extract
+its ZIP and open the HTML file under `source/`.
 
 ## Build from source
 
@@ -34,6 +30,8 @@ Install Node.js 22 or newer, Python 3.8 or newer, Pandoc, FFmpeg, and WeasyPrint
 npm ci
 npm run build
 ```
+
+Set `BOOK_EDITION` to `python3`, `ruby`, or `javascript` before running `npm run build` for the corresponding edition.
 
 The build starts from [the assembled HTML draft](source/book.html) and uses the figures and media stored in this repository. MathJax typesets the equations as SVG, Pandoc packages the EPUB, and WeasyPrint lays out the PDF. All three downloads are written to `output/`. The original three MP4 files are in `source/movies/`.
 

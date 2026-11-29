@@ -1,9 +1,11 @@
 """Execute all printed lessons and full training entry points on a tiny IDX dataset."""
 import gzip
 import re
+import shlex
 import struct
 import subprocess
 import tempfile
+from html.parser import HTMLParser
 from pathlib import Path
 
 EDITIONS = Path(__file__).resolve().parent
@@ -30,6 +32,40 @@ def run(edition, command, script, args, pattern):
     print(f"PASS {edition}/{script} {' '.join(args[1:])}", flush=True)
 
 
+class PrintedCommands(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.commands = []
+        self.inside = False
+        self.command = ""
+
+    def handle_starttag(self, tag, attributes):
+        if tag == "code" and dict(attributes).get("class") == "example-command":
+            self.inside = True
+            self.command = ""
+
+    def handle_data(self, data):
+        if self.inside:
+            self.command += data
+
+    def handle_endtag(self, tag):
+        if tag == "code" and self.inside:
+            self.commands.append(shlex.split(self.command))
+            self.inside = False
+
+
+def test_printed_commands(edition, command, directory):
+    path = EDITIONS.parent / "source" / f"{edition}-print.html"
+    parser = PrintedCommands()
+    parser.feed(path.read_text())
+    assert len(parser.commands) == 20, (edition, len(parser.commands))
+    for entry in parser.commands:
+        assert entry[:len(command)] == command, entry
+        script, *args = entry[len(command):]
+        args = [str(directory) if arg == "/path/to/mnist" else arg for arg in args]
+        run(edition, command, script, args, r"\S")
+
+
 def main():
     with tempfile.TemporaryDirectory() as temporary:
         directory = Path(temporary)
@@ -49,6 +85,9 @@ def main():
             for model in ("dense", "regularized", "conv"):
                 run(edition, command, f"train.{extension}", [str(directory), model, "1", "10"],
                     r"^[0-4]/4 test$")
+            run(edition, command, f"depth-study.{extension}", [str(directory), "1", "10"],
+                r"^Depth 4, epoch 1: [0-2]/2$")
+            test_printed_commands(edition, command, directory)
 
 
 if __name__ == "__main__":

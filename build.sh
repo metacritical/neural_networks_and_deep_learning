@@ -6,6 +6,7 @@ case "${BOOK_EDITION:-original}" in
   original) prefix='' ; suffix='' ; cover='cover.png' ; title='Neural Networks and Deep Learning' ;;
   ruby) prefix='ruby-' ; suffix='-ruby' ; cover='cover-ruby.png' ; title='Neural Networks and Deep Learning — Ruby Edition' ;;
   javascript) prefix='javascript-' ; suffix='-javascript' ; cover='cover-javascript.png' ; title='Neural Networks and Deep Learning — JavaScript Edition' ;;
+  python3) prefix='python3-' ; suffix='-python3' ; cover='cover-python3.png' ; title='Neural Networks and Deep Learning — Python 3 and PyTorch Edition' ;;
   *) echo "Unknown BOOK_EDITION: $BOOK_EDITION" >&2; exit 1 ;;
 esac
 for clip in source/movies/*.mp4; do
@@ -32,8 +33,10 @@ archive.unlink(missing_ok=True)
 with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
     for path in (Path(f"source/{prefix}print.html"), Path("media") / cover):
         bundle.write(path)
-    for directory in ("source/formulas", "source/images", "source/movies"):
-        for path in sorted(Path(directory).glob("*")):
-            if path.suffix != ".mp4":
+    for directory in ("source/formulas", "source/images", "source/movies", "source/python3-assets"):
+        if directory.endswith("python3-assets") and prefix != "python3-":
+            continue
+        for path in sorted(Path(directory).rglob("*")):
+            if path.is_file() and path.suffix != ".mp4":
                 bundle.write(path)
 PY

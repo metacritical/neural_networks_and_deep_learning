@@ -3,6 +3,10 @@ node_modules/
 .DS_Store
 /source/*.html
 !/source/book.html
+!/source/python3-book.html
+/editions/python/data/
+/editions/python/.venv/
+__pycache__/
 /source/formulas/
 /source/assets/
 
