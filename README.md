@@ -22,3 +22,5 @@ The build starts from [the assembled HTML draft](source/book.html) and uses the 
 ## Attribution
 
 Michael A. Nielsen, *Neural Networks and Deep Learning*, Determination Press, 2015. The text and original figures are reproduced from the October 2018 edition under [Creative Commons Attribution-NonCommercial 3.0 Unported](https://creativecommons.org/licenses/by-nc/3.0/). This edition reformats the archived material and adds a newly generated cover. [Internet Archive source](https://web.archive.org/web/20190105184345/http://neuralnetworksanddeeplearning.com/index.html).
+
+The original archived HTML pages are also included in `source/`, alongside the assembled draft and downloaded media.
