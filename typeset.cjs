@@ -24,7 +24,9 @@ $('figure img[src^="movies/"]').each((_, element)=>{
   const image=$(element);
   const gif=image.attr('src');
   image.attr('src',gif.replace(/\.gif$/,'.png'));
-  image.next('figcaption').append(' (still frame)');
+  const caption=image.next('figcaption');
+  const online='https://raw.githubusercontent.com/metacritical/neural_networks_and_deep_learning/main/source/'+gif;
+  caption.append($('<span class="animation-links">').append(' · ', $('<a>').attr('href',online).text('Play in browser'), ' · ', $('<a rel="attachment">').attr('href',gif).text('Open embedded GIF')));
 });
 fs.writeFileSync('source/print.html',$.html());
 $('.cover').remove();
@@ -32,7 +34,7 @@ $('figure img[src^="movies/"]').each((_, element)=>{
   const image=$(element);
   image.attr('src',image.attr('src').replace(/\.png$/,'.gif'));
   const caption=image.next('figcaption');
-  caption.text(caption.text().replace(/ \(still frame\)$/, ''));
+  caption.find('.animation-links').remove();
 });
 // Pandoc reads code blocks as plain text and applies its own Python lexer.
 $('pre').each((i, element)=>{

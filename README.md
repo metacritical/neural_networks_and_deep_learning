@@ -4,7 +4,7 @@ By Michael Nielsen / Oct 2018.
 
 This offline edition of Michael Nielsen’s textbook follows six chapters from handwritten digit recognition through backpropagation, regularization, universal approximation, the vanishing gradient problem, and convolutional networks. It includes a new cover, typeset equations, a bibliography of selected works linked from the text, and a topic index.
 
-- [PDF](output/neural-networks-and-deep-learning.pdf) with page numbers, clickable contents, and still frames from the animations
+- [PDF](output/neural-networks-and-deep-learning.pdf) with page numbers, clickable contents, and animation previews with embedded GIF attachments and browser playback links
 - [EPUB](output/neural-networks-and-deep-learning.epub) with reflowable text and three animated GIFs
 - [Debug bundle](output/neural-networks-and-deep-learning-debug.zip) for previewing the typeset HTML offline. Extract it and open `source/print.html`.
 
