@@ -1,0 +1,6 @@
+pre { color: #202631; }
+pre :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .ow, .kw, .cf, .im) { color: #693399; font-weight: bold; }
+pre :is(.s, .s1, .s2, .sa, .sb, .sc, .sd, .se, .sh, .si, .sr, .ss, .st, .ch) { color: #176344; }
+pre :is(.mi, .mf, .m, .mh, .mo, .dv, .fl, .bn) { color: #974016; }
+pre :is(.c, .c1, .cm, .cp, .cs, .co) { color: #586575; font-style: italic; }
+pre :is(.nf, .nc, .nb, .bp, .nd, .fu, .bu, .dt) { color: #145c8e; }

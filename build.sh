@@ -6,7 +6,7 @@ node typeset.cjs
 (
   cd source
   pandoc reader.html -f html -t epub3 --epub-cover-image=../media/cover.png \
-    --metadata title='Neural Networks and Deep Learning' --metadata author='Michael Nielsen' \
+    --css=../code.css --metadata title='Neural Networks and Deep Learning' --metadata author='Michael Nielsen' \
     -o ../output/neural-networks-and-deep-learning.epub
   weasyprint print.html ../output/neural-networks-and-deep-learning.pdf
 )

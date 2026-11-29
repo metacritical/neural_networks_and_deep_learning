@@ -17,4 +17,15 @@ $('.license').after('<article class="directory"><h1>Contents</h1>'+list([...toc,
 $('body').append('<section id="references"><h1>Bibliography</h1><p>Selected works linked in the text.</p></section>');for(const [url,t] of refs)$('#references').append($('<p>').append($('<a>').attr('href',url).text(t)));
 $('body').append('<section id="index-topics" class="directory"><h1>Topic index</h1>'+list(idx.sort((a,b)=>a[1].localeCompare(b[1])))+'</section>');
 $('head').append('<style>@page{size:7.5in 10in;margin:.78in .8in .8in;@bottom-center{content:counter(page);font:9pt Georgia;color:#475569}}@page:first{margin:0;@bottom-center{content:none}}body{margin:0;font:11.5pt/1.5 Georgia,serif;color:#202631}.cover{height:10in;overflow:hidden}.cover img{width:100%;height:100%;object-fit:fill}.title,.directory,.license,section{break-before:page}.title{padding-top:1.5in}.title h1{font:36pt Georgia;break-before:auto}.directory a{display:block;text-decoration:none;padding:4pt 0}.directory a::after{content:leader(dotted) target-counter(attr(href),page)}h1,h3,h4{color:#173956}h3 a{color:inherit;text-decoration:none}.equation{display:block;margin:1em auto}pre{font:8.5pt/1.3 monospace;background:#f4f5f5;padding:8pt}a{color:#22556b}</style>');
-fs.writeFileSync('source/print.html',$.html());$('.cover').remove();fs.writeFileSync('source/reader.html',$.html());console.log(count,cache.size,refs.size)
+$('head').append('<style>'+fs.readFileSync('code.css','utf8')+'</style>');
+fs.writeFileSync('source/print.html',$.html());
+$('.cover').remove();
+// Pandoc reads code blocks as plain text and applies its own Python lexer.
+$('pre').each((i, element)=>{
+  const block=$(element);
+  if (!block.find('span[class]').length) return;
+  const code=block.text();
+  block.addClass('python').empty().append($('<code>').text(code));
+});
+fs.writeFileSync('source/reader.html',$.html());
+console.log(count,cache.size,refs.size)
