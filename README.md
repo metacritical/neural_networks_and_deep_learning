@@ -10,7 +10,7 @@ This offline edition of Michael Nielsen’s textbook follows six chapters from h
 
 ## Build from source
 
-Install Node.js 22 or newer, Python 3.8 or newer, Pandoc, and WeasyPrint. Ensure `pandoc` and `weasyprint` are on your PATH. Install Georgia or a compatible serif font for similar PDF pagination.
+Install Node.js 22 or newer, Python 3.8 or newer, Pandoc, FFmpeg, and WeasyPrint. Ensure `pandoc` and `weasyprint` are on your PATH. Install Georgia or a compatible serif font for similar PDF pagination.
 
 ```sh
 npm ci

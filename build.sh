@@ -2,6 +2,12 @@
 set -eu
 cd "$(dirname "$0")"
 mkdir -p output
+for clip in source/movies/*.mp4; do
+  ffmpeg -v error -y -i "$clip" \
+    -vf 'fps=12,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse' \
+    -loop 0 "${clip%.mp4}.gif"
+  ffmpeg -v error -y -sseof -1 -i "${clip%.mp4}.gif" -frames:v 1 "${clip%.mp4}.png"
+done
 node typeset.cjs
 (
   cd source
