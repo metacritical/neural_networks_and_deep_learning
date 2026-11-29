@@ -1,0 +1,23 @@
+GIT
+  remote: https://github.com/metacritical/tensor.git
+  revision: 41348b93cc682ed10e1e351637181d679ad53652
+  ref: 41348b93cc682ed10e1e351637181d679ad53652
+  specs:
+    tensor (0.2.0)
+
+GEM
+  remote: https://rubygems.org/
+  specs:
+
+PLATFORMS
+  arm64-darwin-25
+  ruby
+
+DEPENDENCIES
+  tensor!
+
+CHECKSUMS
+  tensor (0.2.0)
+
+BUNDLED WITH
+  4.0.1

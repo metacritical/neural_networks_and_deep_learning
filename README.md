@@ -8,6 +8,15 @@ This offline edition of Michael Nielsen’s textbook follows six chapters from h
 - [EPUB](output/neural-networks-and-deep-learning.epub) with reflowable text and three animated GIFs
 - [Debug bundle](output/neural-networks-and-deep-learning-debug.zip) for previewing the typeset HTML offline. Extract it and open `source/print.html`.
 
+## Ruby edition
+
+This edition adds runnable TensorGem examples to all six chapters and includes the Ruby source listings. It credits Michael Nielsen on the cover and Pankaj Doharey for the translation on the interior title page.
+
+- [Ruby PDF](output/neural-networks-and-deep-learning-ruby.pdf)
+- [Ruby EPUB](output/neural-networks-and-deep-learning-ruby.epub)
+- [Ruby offline preview](output/neural-networks-and-deep-learning-ruby-debug.zip)
+- [Source and setup instructions](editions/ruby/README.md)
+
 ## Build from source
 
 Install Node.js 22 or newer, Python 3.8 or newer, Pandoc, FFmpeg, and WeasyPrint. Ensure `pandoc` and `weasyprint` are on your PATH. Install Georgia or a compatible serif font for similar PDF pagination.

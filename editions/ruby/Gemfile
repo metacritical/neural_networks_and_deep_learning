@@ -1,0 +1,4 @@
+source "https://rubygems.org"
+
+gem "tensor", git: "https://github.com/metacritical/tensor.git",
+              ref: "41348b93cc682ed10e1e351637181d679ad53652"

@@ -1,0 +1,36 @@
+# Ruby edition
+
+Original by Michael Nielsen. Translation by Pankaj Doharey.
+
+The Ruby examples use TensorGem for matrix products, transposes, elementwise
+operations, and activations. The book keeps Nielsen's original exposition and
+Python excerpts for context and adds runnable Ruby material to all six chapters.
+The convolutional example is a compact implementation of convolution, ReLU,
+max pooling, and a softmax classifier with explicit gradients. Nielsen's
+historical experiments used a different architecture and training environment.
+
+## Run the examples
+
+From this directory, install the pinned TensorGem revision with Bundler.
+
+```sh
+bundle install
+bundle exec ruby test_examples.rb
+```
+
+For MNIST, put the standard gzip IDX image and label files in one directory.
+Keep their standard names, starting with `train-` and `t10k-`. The trainer
+reserves 10,000 examples for validation and reports test accuracy after training.
+
+```sh
+bundle exec ruby train.rb /path/to/mnist dense 3
+bundle exec ruby train.rb /path/to/mnist regularized 3
+bundle exec ruby train.rb /path/to/mnist conv 3
+```
+
+The examples use the native CPU backend by default. On a supported Apple Silicon
+Mac, run `TENSOR_REQUIRE_ANE=1 bundle exec ruby test_examples.rb` to also compare
+an ANE forward pass against the CPU. The gem uses float16 internally on the ANE.
+
+To build the Ruby PDF and EPUB from the repository root, run
+`npm ci` and `BOOK_EDITION=ruby npm run build`. The filenames end in `-ruby`.

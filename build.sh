@@ -2,6 +2,11 @@
 set -eu
 cd "$(dirname "$0")"
 mkdir -p output
+case "${BOOK_EDITION:-original}" in
+  original) prefix='' ; suffix='' ; cover='cover.png' ; title='Neural Networks and Deep Learning' ;;
+  ruby) prefix='ruby-' ; suffix='-ruby' ; cover='cover-ruby.png' ; title='Neural Networks and Deep Learning — Ruby Edition' ;;
+  *) echo "Unknown BOOK_EDITION: $BOOK_EDITION" >&2; exit 1 ;;
+esac
 for clip in source/movies/*.mp4; do
   ffmpeg -v error -y -i "$clip" \
     -vf 'fps=12,scale=480:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse' \
@@ -11,18 +16,20 @@ done
 node typeset.cjs
 (
   cd source
-  pandoc reader.html -f html -t epub3 --epub-cover-image=../media/cover.png \
-    --css=../code.css --metadata title='Neural Networks and Deep Learning' --metadata author='Michael Nielsen' \
-    -o ../output/neural-networks-and-deep-learning.epub
-  weasyprint print.html ../output/neural-networks-and-deep-learning.pdf
+  pandoc "${prefix}reader.html" -f html -t epub3 --epub-cover-image="../media/$cover" \
+    --css=../code.css --metadata title="$title" --metadata author='Michael Nielsen' \
+    -o "../output/neural-networks-and-deep-learning${suffix}.epub"
+  weasyprint "${prefix}print.html" "../output/neural-networks-and-deep-learning${suffix}.pdf"
 )
-python3 - <<'PY'
+python3 - "$prefix" "$suffix" "$cover" <<'PY'
+import sys
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
-archive = Path("output/neural-networks-and-deep-learning-debug.zip")
+prefix, suffix, cover = sys.argv[1:]
+archive = Path(f"output/neural-networks-and-deep-learning{suffix}-debug.zip")
 archive.unlink(missing_ok=True)
 with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
-    for path in (Path("source/print.html"), Path("media/cover.png")):
+    for path in (Path(f"source/{prefix}print.html"), Path("media") / cover):
         bundle.write(path)
     for directory in ("source/formulas", "source/images", "source/movies"):
         for path in sorted(Path(directory).glob("*")):
