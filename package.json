@@ -1,0 +1,6 @@
+{
+  "name": "neural_networks_and_deep_learning",
+  "private": true,
+  "scripts": {"build": "sh build.sh"},
+  "dependencies": {"cheerio": "1.2.0", "mathjax-full": "3.2.2"}
+}

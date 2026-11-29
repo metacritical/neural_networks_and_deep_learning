@@ -1,0 +1,9 @@
+/node_modules/
+/__pycache__/
+.DS_Store
+/source/*.html
+!/source/book.html
+/source/formulas/
+/source/assets/
+
+/build.py
