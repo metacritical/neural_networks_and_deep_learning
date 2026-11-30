@@ -1,5 +1,6 @@
 """Add the preferred reading layout to Pandoc's EPUB package."""
 from pathlib import Path
+import re
 import sys
 from zipfile import ZipFile
 
@@ -13,5 +14,9 @@ with ZipFile(book) as source, ZipFile(temporary, "w") as destination:
             assert data.count(marker) == 1
             data = data.replace(marker, b'<meta property="rendition:layout">reflowable</meta>\n'
                                 b'    <meta property="rendition:spread">none</meta>\n  ' + marker)
+        elif entry.filename.endswith(".xhtml"):
+            # Keep the original whitespace when readers copy a highlighted line.
+            data = re.sub(rb'(<a href="#cb[0-9]+-[0-9]+"[^>]*></a>)( +)',
+                          rb'\1<span class="code-indent">\2</span>', data)
         destination.writestr(entry, data)
 temporary.replace(book)

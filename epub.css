@@ -20,3 +20,18 @@ pre > code.sourceCode > span {
 pre code span.va, pre code span.op { color: #f8f8f2; }
 img { max-width: 100%; height: auto; }
 figure { margin-left: 0; margin-right: 0; }
+
+pre, div.sourceCode pre.sourceCode {
+  font-size: 0.86em;
+  line-height: 1.4;
+  padding: 0.55em;
+}
+pre code { font-size: 1em; }
+pre .code-indent {
+  display: inline-block;
+  max-width: 20%;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: pre;
+  font-size: 0.6em;
+}
