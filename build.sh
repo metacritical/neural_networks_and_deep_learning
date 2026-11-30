@@ -19,8 +19,9 @@ node typeset.cjs
 (
   cd source
   pandoc "${prefix}reader.html" -f html -t epub3 --epub-cover-image="../media/$cover" \
-    --css=../code.css --metadata title="$title" --metadata author='Michael Nielsen' \
+    --css=../code.css --css=../epub.css --metadata title="$title" --metadata author='Michael Nielsen' \
     -o "../output/neural-networks-and-deep-learning${suffix}.epub"
+  python3 ../epub_layout.py "../output/neural-networks-and-deep-learning${suffix}.epub"
   weasyprint "${prefix}print.html" "../output/neural-networks-and-deep-learning${suffix}.pdf"
 )
 python3 - "$prefix" "$suffix" "$cover" <<'PY'

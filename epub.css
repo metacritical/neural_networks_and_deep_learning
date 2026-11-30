@@ -1,0 +1,22 @@
+/* Allow listings to flow across pages and narrow reader columns. */
+div.sourceCode, pre, pre.sourceCode {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: visible;
+  text-align: left;
+}
+pre, pre code, pre > code.sourceCode {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: none;
+  hyphens: none;
+}
+pre > code.sourceCode > span {
+  display: inline;
+  text-indent: 0;
+  padding-left: 0;
+}
+pre code span.va, pre code span.op { color: #f8f8f2; }
+img { max-width: 100%; height: auto; }
+figure { margin-left: 0; margin-right: 0; }
