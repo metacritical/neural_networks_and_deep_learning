@@ -14,6 +14,9 @@ with ZipFile(book) as source, ZipFile(temporary, "w") as destination:
             assert data.count(marker) == 1
             data = data.replace(marker, b'<meta property="rendition:layout">reflowable</meta>\n'
                                 b'    <meta property="rendition:spread">none</meta>\n  ' + marker)
+        elif entry.filename == "EPUB/nav.xhtml":
+            # Pandoc copies chapter-relative formula URLs into the top-level TOC.
+            data = data.replace(b'src="../media/', b'src="media/')
         elif entry.filename.endswith(".xhtml"):
             # Keep the original whitespace when readers copy a highlighted line.
             data = re.sub(rb'(<a href="#cb[0-9]+-[0-9]+"[^>]*></a>)( +)',

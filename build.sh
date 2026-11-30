@@ -18,7 +18,7 @@ done
 node typeset.cjs
 (
   cd source
-  pandoc "${prefix}reader.html" -f html -t epub3 --epub-cover-image="../media/$cover" \
+  pandoc "${prefix}reader.html" -f html -t epub3 --epub-title-page=false --epub-cover-image="../media/$cover" \
     --css=../code.css --css=../epub.css --metadata title="$title" --metadata author='Michael Nielsen' \
     -o "../output/neural-networks-and-deep-learning${suffix}.epub"
   python3 ../epub_layout.py "../output/neural-networks-and-deep-learning${suffix}.epub"

@@ -35,3 +35,6 @@ pre .code-indent {
   white-space: pre;
   font-size: 0.6em;
 }
+
+#cover, #cover-image { margin: 0; padding: 0; }
+#cover-image svg { display: block; }

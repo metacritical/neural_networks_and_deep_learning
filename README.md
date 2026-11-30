@@ -19,8 +19,10 @@ Michael Nielsen, and the interior title pages credit Pankaj Doharey for the
 translation. Applicable mathematical errata from Andriy Burkov’s [November 2026 update](https://nielsendeeplearningbook.org/book-updated/) are included. The Python 3 edition also includes Burkov’s updated examples and experimental results.
 
 The PDFs include animation previews with embedded GIFs and browser playback
-links. The EPUBs include animated GIFs. To use an offline preview, extract
+links. The EPUBs include animated GIFs. The offline editions also include rendered figures from the website’s JavaScript demonstrations. You can change the weights and biases in the [interactive Chapter 4](https://nielsendeeplearningbook.org/book-updated/chap4.html). To use an offline preview, extract
 its ZIP and open the HTML file under `source/`.
+
+For a single column in Apple Books on Mac, open Appearance, choose your theme, select Customize, and turn off **Allow Multiple Columns**. [Apple Books appearance settings](https://support.apple.com/guide/books/ibks8923126d/mac)
 
 ## Build from source
 
